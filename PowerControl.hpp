@@ -1291,6 +1291,38 @@ class PowerControl {
     power_control_data_ = workspace_.output;
   }
 
+  PowerControlData power_control_data_{};
+  PowerRequest requested_mode_ = PowerRequest::NORMAL;
+  LibXR::MicrosecondTimestamp last_control_timestamp_ = 0;
+  bool control_timestamp_initialized_ = false;
+
+  MotorInputs requested_samples_3508_{};
+  MotorInputs requested_samples_6020_{};
+  MotorInputs feedback_samples_3508_{};
+  MotorInputs feedback_samples_6020_{};
+  bool feedback_ready_3508_ = false;
+  bool feedback_ready_6020_ = false;
+  AllocationBias3508 allocation_bias_3508_{};
+
+  float latest_referee_limit_w_ = 0.0f;
+  bool has_valid_referee_limit_ = false;
+  EnergyFeedbackDomain energy_feedback_domain_ = EnergyFeedbackDomain::NONE;
+  BudgetStatus cached_budget_{};
+  SuperPower::TelemetrySnapshot cached_telemetry_{};
+  float estimated_cap_energy_j_ = 0.0f;
+  float estimated_power_w_ = 0.0f;
+
+  float cached_model_speed_loss_ = DEFAULT_SPEED_LOSS;
+  float cached_model_torque_square_loss_ = DEFAULT_TORQUE_SQUARE_LOSS;
+  bool rls_updated_cache_ = false;
+  RLS<2>::Diagnostics cached_rls_diagnostics_{};
+  uint32_t last_rls_power_sample_sequence_ = 0U;
+  bool rls_power_sample_consumed_ = false;
+  uint16_t persistent_innovation_count_ = 0U;
+  bool innovation_recovery_active_ = false;
+  uint32_t last_persistent_innovation_timestamp_ms_ = 0U;
+  bool persistent_innovation_timestamp_initialized_ = false;
+
   mutable LibXR::Mutex data_mutex_;
   LibXR::Flag::Atomic cycle_active_{};
   SuperPower* superpower_;
@@ -1305,34 +1337,7 @@ class PowerControl {
   std::size_t motor_count_6020_ = 0U;
   bool requested_valid_3508_ = false;
   bool requested_valid_6020_ = false;
-  MotorInputs requested_samples_3508_{};
-  MotorInputs requested_samples_6020_{};
-  MotorInputs feedback_samples_3508_{};
-  MotorInputs feedback_samples_6020_{};
-  bool feedback_ready_3508_ = false;
-  bool feedback_ready_6020_ = false;
-  AllocationBias3508 allocation_bias_3508_{};
-  PowerRequest requested_mode_ = PowerRequest::NORMAL;
-  uint32_t last_rls_power_sample_sequence_ = 0U;
-  bool rls_power_sample_consumed_ = false;
-  uint16_t persistent_innovation_count_ = 0U;
-  bool innovation_recovery_active_ = false;
-  uint32_t last_persistent_innovation_timestamp_ms_ = 0U;
-  bool persistent_innovation_timestamp_initialized_ = false;
-  float latest_referee_limit_w_ = 0.0f;
-  bool has_valid_referee_limit_ = false;
-  LibXR::MicrosecondTimestamp last_control_timestamp_ = 0;
-  bool control_timestamp_initialized_ = false;
-  EnergyFeedbackDomain energy_feedback_domain_ = EnergyFeedbackDomain::NONE;
-  BudgetStatus cached_budget_{};
-  SuperPower::TelemetrySnapshot cached_telemetry_{};
-  float cached_model_speed_loss_ = DEFAULT_SPEED_LOSS;
-  float cached_model_torque_square_loss_ = DEFAULT_TORQUE_SQUARE_LOSS;
-  float estimated_cap_energy_j_ = 0.0f;
-  float estimated_power_w_ = 0.0f;
-  bool rls_updated_cache_ = false;
-  RLS<2>::Diagnostics cached_rls_diagnostics_{};
+
   Workspace background_workspace_{};
   Workspace workspace_{};
-  PowerControlData power_control_data_{};
 };

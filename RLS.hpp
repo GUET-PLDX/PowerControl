@@ -350,15 +350,16 @@ class RLS {
     return params.cwiseMax(lower_bounds_).cwiseMin(upper_bounds_);
   }
 
+  Diagnostics diagnostics_{};
+  ParamVector params_ = ParamVector::Zero();
+  Matrix covariance_ = Matrix::Zero();
+
   float initial_covariance_;
   float forgetting_factor_;
   CovarianceSafety covariance_safety_;
   bool covariance_safety_valid_;
-  Diagnostics diagnostics_{};
   ParamVector lower_bounds_ =
       ParamVector::Constant(-std::numeric_limits<float>::max());
   ParamVector upper_bounds_ =
       ParamVector::Constant(std::numeric_limits<float>::max());
-  ParamVector params_ = ParamVector::Zero();
-  Matrix covariance_ = Matrix::Zero();
 };

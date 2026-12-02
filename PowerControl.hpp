@@ -5,7 +5,7 @@
 module_description: RM2024 chassis power control with internal energy budget
 depends:
 - id: GUET-PLDX/SuperPower
-  ref: f3348589f43b7a12eda34d1864566370a273262a
+  ref: a7d75702dab9384d57fdc4c36081e7a7caab32a9
 === END MANIFEST === */
 // clang-format on
 
